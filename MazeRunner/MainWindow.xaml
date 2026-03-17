@@ -1,0 +1,165 @@
+﻿<Window x:Class="MazeRunner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MazeRunner"
+        mc:Ignorable="d"
+            Title="Maze Runner" Height="700" Width="800">
+    <Grid Background="Black">
+        <!-- Row definitions -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.13*"/>
+            <RowDefinition Height="0.87*"/>
+            <RowDefinition Height="0.13*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#FF584949">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                <!-- Grid Size -->
+                <Border Width="150" Background="#FFDED2D2" CornerRadius="10" Margin="5">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock x:Name="gridMult"
+                   Text="Grid Size: 3"
+                   HorizontalAlignment="Center"
+                   Margin="5"
+                   FontFamily="Reem Kufi Medium"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Foreground="#FF222625"/>
+
+                        <!-- Circular Slider for Grid Size -->
+                        <Slider x:Name="GridSlider"
+                Minimum="1"
+                Maximum="6"
+                Value="3"
+                Width="120"
+                ValueChanged="GridSlider_ValueChanged">
+                            <Slider.Template>
+                                <ControlTemplate TargetType="Slider">
+                                    <Grid>
+                                        <Track x:Name="PART_Track" VerticalAlignment="Center">
+                                            <Track.DecreaseRepeatButton>
+                                                <RepeatButton Style="{x:Null}" IsTabStop="False" Background="#FF222625" Height="4"/>
+                                            </Track.DecreaseRepeatButton>
+                                            <Track.IncreaseRepeatButton>
+                                                <RepeatButton Style="{x:Null}" IsTabStop="False" Background="#FF222625" Height="4"/>
+                                            </Track.IncreaseRepeatButton>
+                                            <Track.Thumb>
+                                                <Thumb Width="20" Height="20">
+                                                    <Thumb.Template>
+                                                        <ControlTemplate TargetType="Thumb">
+                                                            <Ellipse Fill="#FF222625" Stroke="#FFDED2D2" StrokeThickness="2"/>
+                                                        </ControlTemplate>
+                                                    </Thumb.Template>
+                                                </Thumb>
+                                            </Track.Thumb>
+                                        </Track>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Slider.Template>
+                        </Slider>
+                    </StackPanel>
+                </Border>
+
+                <!-- Speed -->
+                <Border Width="150" Background="#FFDED2D2" CornerRadius="10" Margin="5">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock x:Name="speedTxtlock"
+               Text="Speed: 500 ms"
+               HorizontalAlignment="Center"
+               Margin="5"
+               FontFamily="Reem Kufi Medium"
+               FontSize="16"
+               FontWeight="Bold"
+               Foreground="#FF222625"/>
+
+                        <!-- Circular Slider -->
+                        <Slider x:Name="SpeedSlider"
+            Minimum="1"
+            Maximum="1000"
+            Value="500"
+            Width="120"
+            ValueChanged="SpeedSlider_ValueChanged">
+                            <Slider.Template>
+                                <ControlTemplate TargetType="Slider">
+                                    <Grid>
+                                        <!-- Track -->
+                                        <Track x:Name="PART_Track" VerticalAlignment="Center">
+                                            <Track.DecreaseRepeatButton>
+                                                <RepeatButton Style="{x:Null}" IsTabStop="False" Background="#FF222625" Height="4"/>
+                                            </Track.DecreaseRepeatButton>
+                                            <Track.IncreaseRepeatButton>
+                                                <RepeatButton Style="{x:Null}" IsTabStop="False" Background="#FF222625" Height="4"/>
+                                            </Track.IncreaseRepeatButton>
+                                            <!-- Circular Thumb -->
+                                            <Track.Thumb>
+                                                <Thumb Width="20" Height="20">
+                                                    <Thumb.Template>
+                                                        <ControlTemplate TargetType="Thumb">
+                                                            <Ellipse Fill="#FF222625" Stroke="#FFDED2D2" StrokeThickness="2"/>
+                                                        </ControlTemplate>
+                                                    </Thumb.Template>
+                                                </Thumb>
+                                            </Track.Thumb>
+                                        </Track>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Slider.Template>
+                        </Slider>
+                    </StackPanel>
+                </Border>
+
+                <!--Ruleset-->
+                <Border Width="150" Background="#FFDED2D2" CornerRadius="10" Margin="5">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Button x:Name="ruleset"
+                           Content="Ruleset"
+                           Background="Transparent"
+                           BorderBrush="Transparent"
+                           HorizontalAlignment="Center"
+                           Margin="5"
+                           FontFamily="Reem Kufi Medium"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#FF222625"
+                           Click="ShowRuleset_BtnClick"     
+                                />
+
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+
+        </Grid>
+        <!-- Game grid -->
+        <Grid Grid.Row="1" Background="#FF222625">
+            <Grid x:Name="GameGrid" Margin="10"></Grid>
+        </Grid>
+
+        <!-- Control grid -->
+        <Grid Grid.Row="2" Background="#FF222625">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button x:Name="playPauseBtn" Content="PLAY" Margin="10"
+ Width="100"
+ Height="35" FontFamily="Reem Kufi Medium" FontSize="18" FontWeight="Bold"
+ HorizontalAlignment="Center"
+ VerticalAlignment="Center"
+ Click="PlayBtnClick" Background="#FFDED2D2" Foreground="#FF222625"/>
+                <Button Content="NEXT" Margin="10"
+ Width="100"
+ Height="35" FontFamily="Reem Kufi Medium" FontSize="18" FontWeight="Bold"
+ HorizontalAlignment="Center"
+ VerticalAlignment="Center"
+ Click="NextBtnClick" Background="#FFDED2D2" Foreground="#FF222625"/>
+                <Button Content="RESET" Margin="10"
+ Width="100"
+ Height="35" FontFamily="Reem Kufi Medium" FontSize="18" FontWeight="Bold"
+ HorizontalAlignment="Center"
+ VerticalAlignment="Center"
+ Click="ResetBtnClick" Background="#FFDED2D2" Foreground="#FF222625"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
